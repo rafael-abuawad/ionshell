@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import { sections } from '../data/portfolio';
+---
+
+<BaseLayout>
+	<main class="site">
+		<SiteHeader />
+
+		{
+			sections.map((section) => (
+				<section class="block" aria-labelledby={`section-${section.id}`}>
+					<h2 class="label" id={`section-${section.id}`}>
+						{section.title}
+					</h2>
+					{section.note && <p class="note">{section.note}</p>}
+					<ul class="entries">
+						{section.entries.map((entry) => (
+							<li class="entry">
+								<h3>{entry.title}</h3>
+								<p>{entry.summary}</p>
+								{entry.links && (
+									<p class="links">
+										{entry.links.map((link, i) => (
+											<>
+												{i > 0 && <span aria-hidden="true"> · </span>}
+												<a
+													href={link.href}
+													rel="noopener noreferrer"
+													target="_blank"
+												>
+													{link.label}
+												</a>
+											</>
+										))}
+									</p>
+								)}
+							</li>
+						))}
+					</ul>
+				</section>
+			))
+		}
+
+		<footer class="footer">
+			<p>Building onchain from Bolivia</p>
+		</footer>
+	</main>
+</BaseLayout>

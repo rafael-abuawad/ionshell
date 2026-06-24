@@ -1,0 +1,35 @@
+---
+import { navLinks } from '../data/portfolio';
+---
+
+<header class="header">
+	<div class="header-top">
+		<img class="avatar" src="./avatar.png" alt="" width="56" height="56" />
+		<div class="header-text">
+			<h1 class="name"><a href="./">ionshell</a></h1>
+			<p class="lede">Vyper, DeFi, and onchain education from Bolivia.</p>
+			<nav aria-label="Primary">
+				<ul class="inline-links">
+					{
+						navLinks.map((link, i) => (
+							<li>
+								{i > 0 && (
+									<span aria-hidden="true" class="sep">
+										·
+									</span>
+								)}
+								<a
+									href={link.href}
+									rel="noopener noreferrer"
+									target="_blank"
+								>
+									{link.label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</nav>
+		</div>
+	</div>
+</header>

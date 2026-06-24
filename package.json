@@ -1,0 +1,14 @@
+{
+  "name": "ionshell",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/ipfs-postbuild.mjs",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^6.1.1"
+  }
+}
